@@ -1,0 +1,207 @@
+{
+  "caseStudy": {
+    "name": "Olaszország agrár-ökológiai átmenet",
+    "region": "Italy",
+    "type": "agricultural",
+    "description": "Olaszország agrár-ökológiai helyzete egy kettős rendszer: kiemelten sérülékeny (víz, talaj, klíma) és magas innovációs potenciállal rendelkező agrártér.",
+    "area_hectares": 17200000,
+    "population_served": 59100000,
+    "agricultural_land_hectares": 12600000,
+    "organic_land_hectares": 2100000
+  },
+  "baseline_phase": {
+    "duration_days": 30,
+    "phase": "baseline",
+    "description": "Jelenlegi metabolikus állapot - magas víz-EFU, gyenge VMH, magas FLR",
+    "biophysical_data": {
+      "water": {
+        "total_consumption_m3_per_year": 37000000000,
+        "agricultural_share_percent": 56,
+        "agricultural_consumption_m3_per_year": 20720000000,
+        "storage_efficiency_percent": 11,
+        "leakage_rate_percent": 89,
+        "notes": "Po-völgy 70 éve nem látott vízhiánya, 30% körüli terméskiesés"
+      },
+      "energy": {
+        "agricultural_sector_kwh_per_year": 18000000000,
+        "fossil_fuel_dependent_percent": 85,
+        "renewable_percent": 15,
+        "notes": "Intenzív mezőgazdaság, magas inputok (műtrágya, üzemanyag)"
+      },
+      "food_production": {
+        "total_kcal_per_year": 450000000000000,
+        "main_crops": [
+          "kukorica",
+          "paradicsom",
+          "rizs",
+          "búza",
+          "szőlő",
+          "olíva"
+        ],
+        "crop_loss_percent": 30,
+        "notes": "Aszály okozta termésveszteség 20-30%"
+      },
+      "greenhouse_gas_emissions": {
+        "agricultural_sector_percent_of_total": 7,
+        "emissions_tons_co2_equivalent_per_year": 35000000,
+        "notes": "Fosszilis input-függőség, intenzív termelés"
+      },
+      "soil": {
+        "degradation_percent": 25,
+        "erosion_risk_percent": 40,
+        "organic_matter_loss_percent": 35,
+        "notes": "Klímaváltozás, szélsőséges csapadék-mintázat"
+      },
+      "biodiversity": {
+        "organic_farming_percent": 17,
+        "precision_agriculture_adoption_percent": 70,
+        "regenerative_farming_percent": 8,
+        "notes": "Erős organikus és precíziós agrár zsebek, de heterogén gyakorlat"
+      }
+    }
+  },
+  "efu_baseline_calculations": {
+    "water_efu": {
+      "consumption_m3": 20720000000,
+      "conversion_factor_kwh_per_m3": 2.5,
+      "efu_value_kwh": 51800000000,
+      "notes": "20.72 milliárd m³ × 2.5 kWh/m³"
+    },
+    "energy_efu": {
+      "consumption_kwh": 18000000000,
+      "conversion_factor": 1.0,
+      "efu_value_kwh": 18000000000,
+      "notes": "Közvetlen kWh érték"
+    },
+    "food_efu": {
+      "production_kcal": 450000000000000,
+      "conversion_factor_kwh_per_kcal": 0.001162,
+      "efu_value_kwh": 522900000000,
+      "notes": "450 billió kcal × 0.001162 kWh/kcal"
+    },
+    "total_efu_inflow_kwh": 70322900000000,
+    "total_efu_inflow_efu_units": 80368,
+    "notes": "Teljes EFU beáramlás: ~80,368 EFU egység (876 kWh/év = 1 EFU-E)"
+  },
+  "metabolic_efficiency_baseline": {
+    "efu_total_inflow": 80368,
+    "efu_delivered_to_population": 35162,
+    "ume_percent": 43.7,
+    "flr_percent": 56.3,
+    "interpretation": {
+      "ume": "Kritikus szint - csak 43.7% az erőforrások közül érkezik meg a lakossághoz",
+      "flr": "Magas szivárgási ráta - 56.3% az erőforrások elvesznek a rendszerben",
+      "severity": "CRITICAL - UME < 50%, FLR > 50%"
+    },
+    "cews_alerts": [
+      {
+        "type": "ume_low",
+        "threshold": 50,
+        "current_value": 43.7,
+        "severity": "critical",
+        "message": "Urban Metabolic Efficiency critically low: 43.7% (threshold: 50%)"
+      },
+      {
+        "type": "flr_high",
+        "threshold": 50,
+        "current_value": 56.3,
+        "severity": "critical",
+        "message": "Leakage Rate dangerously high: 56.3% (threshold: 50%)"
+      }
+    ]
+  },
+  "metabolic_filter_assessment_baseline": {
+    "L1_domain_compliance": {
+      "water_standards": false,
+      "carbon_standards": false,
+      "soil_standards": false,
+      "biodiversity_standards": false,
+      "passed": false,
+      "assessment": "Project fails domain compliance: water_standards, carbon_standards, soil_standards"
+    },
+    "L2_temporal_debt": {
+      "water_depletion_percent": 45,
+      "carbon_debt_tons": 35000000,
+      "soil_degradation_percent": 25,
+      "future_obligations_efu": 15000,
+      "passed": false,
+      "assessment": "Project generates excessive debt: Water depletion: 45%, Carbon debt: 35000000 tons, Soil degradation: 25%"
+    },
+    "L3_sovereignty": {
+      "external_dependency_percent": 75,
+      "local_regeneration_percent": 12,
+      "critical_infrastructure": true,
+      "monopoly_risk": true,
+      "passed": false,
+      "assessment": "Project threatens sovereignty: High external dependency: 75%, Low local regeneration: 12%, Creates monopoly/lock-in risk"
+    },
+    "classification": "parasitic",
+    "mroi": 0.3,
+    "interpretation": "Jelenlegi olasz agrár-rendszer PARAZITA osztályozás: magas külső függőség, alacsony regeneráció, negatív MROI"
+  },
+  "intervention_phase_planned": {
+    "duration_days": 60,
+    "description": "Agroökológiai javítások: precíziós agrárium, regeneratív módszerek, víztárolás",
+    "interventions": [
+      {
+        "name": "Precíziós agrárium kiterjesztése",
+        "target": "70% gazdaságok",
+        "expected_water_reduction_percent": 25,
+        "expected_energy_reduction_percent": 18,
+        "expected_carbon_reduction_percent": 22
+      },
+      {
+        "name": "Víztárolási hatékonyság javítása",
+        "target": "11% → 35%",
+        "expected_improvement_percent": 24,
+        "investment_efu": 5000
+      },
+      {
+        "name": "Regeneratív mezőgazdaság kiterjesztése",
+        "target": "8% → 25%",
+        "expected_soil_improvement_percent": 30,
+        "expected_biodiversity_improvement_percent": 40
+      },
+      {
+        "name": "Ökológiai gazdálkodás támogatása",
+        "target": "17% → 35%",
+        "expected_chemical_reduction_percent": 60,
+        "expected_carbon_reduction_percent": 35
+      }
+    ]
+  },
+  "remeasurement_phase_projected": {
+    "duration_days": 30,
+    "description": "Eredmények mérése és delta számítása",
+    "projected_improvements": {
+      "water_consumption_reduction_m3": 5180000000,
+      "energy_consumption_reduction_kwh": 3240000000,
+      "carbon_emissions_reduction_tons": 7700000,
+      "soil_degradation_improvement_percent": 15,
+      "biodiversity_improvement_percent": 20
+    },
+    "projected_efu_changes": {
+      "water_efu_reduction": 12950000000,
+      "energy_efu_reduction": 3240000000,
+      "total_efu_reduction": 16190000000,
+      "delta_efu": -16190000000,
+      "notes": "Negatív delta = javulás (kevesebb EFU szükséges ugyanazon output eléréséhez)"
+    },
+    "projected_metabolic_efficiency": {
+      "efu_total_inflow_new": 64178900000000,
+      "efu_delivered_to_population_new": 42850000000,
+      "ume_percent_new": 66.8,
+      "flr_percent_new": 33.2,
+      "improvement_percent": 23.1,
+      "interpretation": "UME javulás: 43.7% → 66.8% (+23.1%)"
+    },
+    "projected_mroi": {
+      "delta_efu": 16190000000,
+      "efu_e_invested": 5000,
+      "mroi": 3238000,
+      "interpretation": "Kimagasló MROI: 3,238,000 - az agroökológiai beruházás rendkívüli metabolikus megtérülést hoz"
+    },
+    "projected_classification": "regenerative",
+    "projected_cews_status": "all_alerts_resolved"
+  }
+}

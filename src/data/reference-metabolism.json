@@ -1,0 +1,11 @@
+{
+  "efuBaseKwh": 876,
+  "waterKwhPerM3": 2.5,
+  "foodKwhPerKcal": 0.001162,
+  "defaultThresholds": {
+    "flrWarning": 0.3,
+    "flrCritical": 0.5,
+    "mroiMinimum": 1,
+    "mroiRegenerative": 3
+  }
+}

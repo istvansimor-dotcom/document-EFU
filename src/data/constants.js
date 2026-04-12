@@ -40,3 +40,18 @@ export const BCD_THRESHOLDS = {
   synergyScoreThreshold: 0.55,
   totalCycles: 5, // C, N, P, H₂O, O₂
 };
+
+// ERT 600.4 v1.0 — Ecosystem Resilience Thresholds
+export const ERT_WEIGHTS = {
+  keystoneDecline: 0.35,   // K1 – keystone species population below functional threshold
+  serviceLoss: 0.35,       // K2 – ecosystem service sustained measurable decline
+  recoveryTime: 0.20,      // K3 – recovery time > 100-year planning horizon
+  alternativeState: 0.10,  // K4 – documented transition to alternative stable state
+};
+
+export const ERT_THRESHOLDS = {
+  precautionary: 0.40,  // precautionary zone: resilience declining but still reversible
+  amber: 0.50,          // SBE#3 activated – 600.7 SBE L1
+  red: 0.70,            // SBE#3 confirmed – 600.7 SBE L2–L3 + 900.1 CEWS alert
+  critical: 0.85,       // CEWS IMMEDIATE – tipping point likely crossed
+};

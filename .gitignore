@@ -166,3 +166,6 @@ cython_debug/
 # Dependencies
 node_modules/
 .vite/
+
+# Vitest coverage output
+coverage/

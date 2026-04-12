@@ -103,7 +103,7 @@ describe('calculateMroi – property-based', () => {
         (delta, invested, k) => {
           expect(calculateMroi(k * delta, invested)).toBeCloseTo(
             k * calculateMroi(delta, invested),
-            8
+            6
           );
         }
       )

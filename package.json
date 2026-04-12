@@ -17,13 +17,18 @@
     "hooks": "@/hooks"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --bail=1",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:coverage:ci": "vitest run --coverage --reporter=dot"
   },
   "dependencies": {
     "fast-check": "^4.6.0",
     "vitest": "^4.1.4"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.4",
+    "@vitest/ui": "^4.1.4"
   }
 }

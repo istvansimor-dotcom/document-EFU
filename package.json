@@ -23,6 +23,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "fast-check": "^4.6.0",
     "vitest": "^4.1.4"
   }
 }

@@ -18,7 +18,7 @@ import { BCD_THRESHOLDS, CEWS_STATUS } from "../data/constants.js";
  * @param {number} components.reservoirShiftScore  – K1, ∈ [0,1]
  * @param {number} components.flowAnomalyScore     – K2, ∈ [0,1]
  * @param {number} components.feedbackDegradation  – K3, ∈ [0,1]
- * @param {number} components.cyclesAffected       – K4, non-negative integer
+ * @param {number} components.cyclesAffected       – K4, non-negative integer count of simultaneously damaged cycles
  * @param {number} [components.totalCycles]        – reference cycle count (default 5)
  * @returns {{ valid: boolean, issues: string[], normalized: object }}
  */

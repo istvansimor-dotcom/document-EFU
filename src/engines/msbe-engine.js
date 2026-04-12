@@ -2,7 +2,7 @@
 // MSBE: Molekuláris Rendszerhátár-Események (Molecular System Boundary Events)
 // Ontológia + Computational Module | FC-APPROVED | Simor István | 2026.04.12
 
-import { MSBE_WEIGHTS, MSBE_THRESHOLDS, MSBE_CEWS_STATUS } from "../data/constants.js";
+import { MSBE_WEIGHTS, MSBE_THRESHOLDS, CEWS_STATUS } from "../data/constants.js";
 
 /**
  * Validate and normalise raw MSBE indicator inputs.
@@ -131,7 +131,7 @@ export function classifyMsbe(score) {
  */
 export function triggerCews(msbeScore, bafNorm) {
   if (!Number.isFinite(msbeScore)) {
-    return { cewsStatus: MSBE_CEWS_STATUS.GREEN, precautionary: false };
+    return { cewsStatus: CEWS_STATUS.GREEN, precautionary: false };
   }
 
   // Precautionary rule (600.2 §IV): MSBE_score ≥ 0.50 AND baf_norm > 0.6
@@ -142,16 +142,16 @@ export function triggerCews(msbeScore, bafNorm) {
     bafNorm > MSBE_THRESHOLDS.precautionaryBaf;
 
   if (msbeScore >= MSBE_THRESHOLDS.critical) {
-    return { cewsStatus: MSBE_CEWS_STATUS.CRITICAL, precautionary };
+    return { cewsStatus: CEWS_STATUS.CRITICAL, precautionary };
   }
   if (msbeScore >= MSBE_THRESHOLDS.red) {
-    return { cewsStatus: MSBE_CEWS_STATUS.RED, precautionary };
+    return { cewsStatus: CEWS_STATUS.RED, precautionary };
   }
   if (msbeScore >= MSBE_THRESHOLDS.amber) {
-    return { cewsStatus: MSBE_CEWS_STATUS.AMBER, precautionary };
+    return { cewsStatus: CEWS_STATUS.AMBER, precautionary };
   }
 
-  return { cewsStatus: MSBE_CEWS_STATUS.GREEN, precautionary: false };
+  return { cewsStatus: CEWS_STATUS.GREEN, precautionary: false };
 }
 
 /**

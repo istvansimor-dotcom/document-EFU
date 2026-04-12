@@ -22,7 +22,8 @@ export const MSBE_THRESHOLDS = {
   precautionaryBaf: 0.6,
 };
 
-export const MSBE_CEWS_STATUS = {
+// Shared CEWS status constants (used by both 600.2 MSBE and 600.3 BCD)
+export const CEWS_STATUS = {
   GREEN: "GREEN",
   AMBER: "AMBER",
   RED: "RED",
@@ -38,12 +39,4 @@ export const BCD_THRESHOLDS = {
   synergyMinCycles: 2,
   synergyScoreThreshold: 0.55,
   totalCycles: 5, // C, N, P, H₂O, O₂
-};
-
-// Shared CEWS status constants (used by both 600.2 MSBE and 600.3 BCD)
-export const CEWS_STATUS = {
-  GREEN: "GREEN",
-  AMBER: "AMBER",
-  RED: "RED",
-  CRITICAL: "CRITICAL",
 };

@@ -28,3 +28,22 @@ export const MSBE_CEWS_STATUS = {
   RED: "RED",
   CRITICAL: "CRITICAL",
 };
+
+// BCD 600.3 v1.0 — Biogeochemical Cycle Damage
+export const BCD_THRESHOLDS = {
+  amber: 0.35,
+  red: 0.65,
+  critical: 0.85,
+  synergyMultiplier: 1.5,
+  synergyMinCycles: 2,
+  synergyScoreThreshold: 0.55,
+  totalCycles: 5, // C, N, P, H₂O, O₂
+};
+
+// Shared CEWS status constants (used by both 600.2 MSBE and 600.3 BCD)
+export const CEWS_STATUS = {
+  GREEN: "GREEN",
+  AMBER: "AMBER",
+  RED: "RED",
+  CRITICAL: "CRITICAL",
+};

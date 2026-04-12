@@ -10,3 +10,10 @@ export {
   calculateCfiB,
   validateMsbeIndicators,
 } from "./engines/msbe-engine.js";
+export {
+  calculateBcdScore,
+  classifyBcd,
+  triggerBcdCews,
+  mapBcdToPipeline,
+  validateBcdComponents,
+} from "./engines/bcd-engine.js";
